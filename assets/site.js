@@ -12,6 +12,7 @@
   const form = document.getElementById('brief');
   if (form) {
     const err = document.getElementById('brief-err');
+    const clearBad = el => { el.classList.remove('bad'); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); };
     const pickType = v => {
       const r = [...form.elements.type].find(x => x.value === v);
       if (r) r.checked = true;
@@ -19,7 +20,7 @@
     document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => pickType(a.dataset.wa)));
 
     form.addEventListener('input', e => {
-      if (e.target.classList.contains('bad') && e.target.value.trim()) e.target.classList.remove('bad');
+      if (e.target.classList.contains('bad') && e.target.value.trim()) clearBad(e.target);
       if (!form.querySelector('.bad')) err.hidden = true;
     });
 
@@ -32,9 +33,9 @@
       const bad = [];
       if (!name) bad.push([f.name, 'اكتب الاسم.']);
       if (idea.length < 10) bad.push([f.idea, 'اكتب وصفًا مختصرًا للفكرة أو المطلوب.']);
-      form.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+      form.querySelectorAll('.bad').forEach(clearBad);
       if (bad.length) {
-        bad.forEach(([el]) => el.classList.add('bad'));
+        bad.forEach(([el]) => { el.classList.add('bad'); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'brief-err'); });
         err.textContent = bad.map(b => b[1]).join(' ');
         err.hidden = false;
         bad[0][0].focus();
@@ -49,6 +50,8 @@
       const w = window.open(url, '_blank');
       if (w) w.opener = null; else location.href = url;
     });
+    // يظهر النموذج فقط بعد ربط الإرسال، حتى لا يُرسَل بدون JavaScript فتظهر البيانات في الرابط
+    form.hidden = false;
   }
 
   /* شريط التنقل */
@@ -98,7 +101,8 @@
 
   /* الظهور عند التمرير */
   const targets = document.querySelectorAll('.reveal, .steps li');
-  if (!('IntersectionObserver' in window)) { targets.forEach(t => t.classList.add('in')); return; }
+  // علامة نجاح التهيئة: لو ما وصلها السكربت، يشيل سكربت الرأس فئة js فيظهر المحتوى
+  if (!('IntersectionObserver' in window)) { targets.forEach(t => t.classList.add('in')); window.__site = 1; return; }
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -108,4 +112,5 @@
     }
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
   targets.forEach(t => io.observe(t));
+  window.__site = 1;
 })();

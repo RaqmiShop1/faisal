@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>{if(!window.__site)document.documentElement.classList.remove('js')})</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فيصل | تصميم المواقع وتطبيقات iPhone</title>
 <meta name="description" content="تصميم وتطوير مواقع المنشآت وتطبيقات iPhone وiPad، من التصميم حتى النشر على App Store. مرخّص بوثيقة العمل الحر.">
@@ -11,13 +11,16 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="فيصل | تصميم المواقع وتطبيقات iPhone">
 <meta property="og:description" content="تصميم وتطوير مواقع المنشآت وتطبيقات iPhone وiPad، من التصميم حتى النشر على App Store. مرخّص بوثيقة العمل الحر.">
-<meta property="og:image" content="assets/img/og.jpg">
+<link rel="canonical" href="https://devfaisal.com/">
+<meta property="og:url" content="https://devfaisal.com/">
+<meta property="og:image" content="https://devfaisal.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2021928c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"فيصل لتصميم المواقع وتطبيقات iPhone","telephone":"+966597093033","areaServed":{"@type":"Country","name":"SA"},"inLanguage":"ar","makesOffer":[{"@type":"Offer","name":"صفحة هبوط","priceSpecification":{"@type":"PriceSpecification","minPrice":1500,"priceCurrency":"SAR"}},{"@type":"Offer","name":"موقع منشأة","priceSpecification":{"@type":"PriceSpecification","minPrice":4000,"priceCurrency":"SAR"}},{"@type":"Offer","name":"تطبيق iPhone","priceSpecification":{"@type":"PriceSpecification","minPrice":15000,"priceCurrency":"SAR"}}]}</script>
+<link rel="stylesheet" href="assets/site.css?v=ba72fdd9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"فيصل لتصميم المواقع وتطبيقات iPhone","url":"https://devfaisal.com/","image":"https://devfaisal.com/assets/img/og.jpg","telephone":"+966597093033","areaServed":{"@type":"Country","name":"SA"},"inLanguage":"ar","makesOffer":[{"@type":"Offer","name":"صفحة هبوط","priceSpecification":{"@type":"PriceSpecification","minPrice":1500,"priceCurrency":"SAR"}},{"@type":"Offer","name":"موقع منشأة","priceSpecification":{"@type":"PriceSpecification","minPrice":4000,"priceCurrency":"SAR"}},{"@type":"Offer","name":"تطبيق iPhone","priceSpecification":{"@type":"PriceSpecification","minPrice":15000,"priceCurrency":"SAR"}}]}</script>
 </head>
 <body class="home">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -68,15 +71,15 @@
     </div>
     <div class="mini">
       <article class="reveal"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#af52de"/><path d="M7 17l1-3.6 7.2-7.2a1.8 1.8 0 0 1 2.6 2.6L10.6 16 7 17z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg><h3>تصميم تراه أولًا</h3><p>ترى كل شاشة وتعتمدها قبل البرمجة.</p></article>
-      <article class="reveal" style="--d:1"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0071e3"/><path d="M8 16.5l4-8 4 8M9.5 13.5h5M6 16.5h2M16 16.5h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><h3>النشر على <span class="ltr">App Store</span></h3><p>تجهيز صفحة التطبيق والمراجعة حتى القبول.</p></article>
-      <article class="reveal" style="--d:2"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#34c759"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><h3>دعم بعد الإطلاق</h3><p>إصلاح أي خلل خلال الشهر الأول، ومتابعة التحديثات.</p></article>
+      <article class="reveal" style="--d:1"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0071e3"/><path d="M8 16.5l4-8 4 8M9.5 13.5h5M6 16.5h2M16 16.5h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><h3>النشر على <span class="ltr">App Store</span></h3><p>تجهيز صفحة التطبيق وتقديمه للمراجعة ومتابعة ملاحظاتها.</p></article>
+      <article class="reveal" style="--d:2"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#34c759"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><h3>دعم بعد التسليم</h3><p>إصلاح أي خلل خلال الشهر الأول بعد التسليم دون مقابل.</p></article>
     </div>
   </div>
 </section>
 
 <section class="sec" id="work">
   <div class="wrap">
-    <header class="sh reveal"><p class="eyebrow">الأعمال</p><h2>منتجات حقيقية،<br>يستخدمها الناس اليوم.</h2></header>
+    <header class="sh reveal"><p class="eyebrow">الأعمال</p><h2>منتجات حقيقية،<br>من الفكرة إلى الإطلاق.</h2></header>
     <div class="cases">
       <article class="case sammari reveal">
         <div class="ccopy"><h3>سمّاري</h3><p>تطبيق اجتماعي للآيفون: غرف صوتية، ومكالمات، وألعاب جماعية، وهدايا داخل التطبيق، مع لوحة إدارة لفريق التشغيل.</p><span class="tags"><span class="ltr">iOS</span> · غرف صوتية · ألعاب</span><span class="status">قيد الإطلاق على <span class="ltr">App Store</span></span></div>
@@ -109,7 +112,7 @@
       <article class="proj reveal" style="--bg:#e9f4f3;--d:2"><div class="pm"><figure class="phone"><img src="assets/img/qitatak-home.jpg" alt="الشاشة الرئيسية في تطبيق قطعتك" loading="lazy" width="393" height="852"></figure><figure class="phone"><img src="assets/img/qitatak-offers.jpg" alt="مقارنة العروض في تطبيق قطعتك" loading="lazy" width="393" height="852"></figure></div><div class="pc"><h3>قطعتك</h3><p>منصة لطلب قطع غيار السيارات من التشاليح، تستقبل فيها العروض وتقارنها وتدفع بأمان.</p><span class="status">قيد التطوير</span></div></article>
       <article class="proj reveal" style="--bg:#f5f1e6;--d:0"><div class="pm"><figure class="phone"><img src="assets/img/rakeeza-home.jpg" alt="الشاشة الرئيسية في تطبيق ركيزة" loading="lazy" width="393" height="852"></figure><figure class="phone"><img src="assets/img/rakeeza-lawyer.jpg" alt="ملف محامٍ في تطبيق ركيزة" loading="lazy" width="393" height="852"></figure></div><div class="pc"><h3>ركيزة</h3><p>منصة خدمات قانونية تجمع العملاء والمحامين ومراكز التدريب، صُممت لها 67 شاشة.</p><span class="status">مرحلة التصميم</span></div></article>
       <article class="proj reveal" style="--bg:#eef3fb;--d:1"><div class="pm"><figure class="phone"><img src="assets/img/motar-home.jpg" alt="الشاشة الرئيسية في تطبيق موتر" loading="lazy" width="393" height="852"></figure><figure class="phone"><img src="assets/img/motar-car.jpg" alt="تفاصيل سيارة في تطبيق موتر" loading="lazy" width="393" height="852"></figure></div><div class="pc"><h3>موتر</h3><p>إعادة تصميم تطبيق وموقع لبيع السيارات واللوحات، مع لوحات تحكم للتجار والإدارة.</p><span class="status">تصميم لعميل</span></div></article>
-      <article class="proj reveal" style="--bg:#f7eeee;--d:2"><div class="pm"><figure class="phone"><img src="assets/img/strict-home.jpg" alt="الشاشة الرئيسية في تطبيق ستريكت" loading="lazy" width="393" height="852"></figure><figure class="phone"><img src="assets/img/strict-profile.jpg" alt="ملف موهبة في تطبيق ستريكت" loading="lazy" width="393" height="852"></figure></div><div class="pc"><h3>ستريكت</h3><p>منصة لحجز المواهب وفرق الإنتاج والمعدات ومواقع التصوير، صُممت لها أكثر من 88 شاشة.</p><span class="status">تصميم لعميل</span></div></article>
+      <article class="proj reveal" style="--bg:#f7eeee;--d:2"><div class="pm"><figure class="phone"><img src="assets/img/strict-home.jpg" alt="الشاشة الرئيسية في تطبيق ستريكت" loading="lazy" width="393" height="852"></figure><figure class="phone"><img src="assets/img/strict-profile.jpg" alt="ملف موهبة في تطبيق ستريكت" loading="lazy" width="393" height="852"></figure></div><div class="pc"><h3>ستريكت</h3><p>منصة لحجز المواهب وفرق الإنتاج والمعدات ومواقع التصوير، صُممت لها 88 شاشة.</p><span class="status">تصميم لعميل</span></div></article>
       <article class="proj reveal" style="--bg:#f3f0e8;--d:0"><div class="pm"><figure class="browser"><i></i><i></i><i></i><img src="assets/img/nkammil-site.jpg" alt="الصفحة الرئيسية لموقع نكمّل" loading="lazy" width="1280" height="800"></figure></div><div class="pc"><h3>موقع نكمّل</h3><p>موقع تعريفي بهوية مستوحاة من الطبيعة، يشرح المزايا بالصور ويقود الزائر إلى التجربة.</p><span class="status">يعمل الآن</span></div></article>
       <article class="proj reveal" style="--bg:#eef4f6;--d:1"><div class="pm"><figure class="browser"><i></i><i></i><i></i><img src="assets/img/qitatak-site.jpg" alt="الصفحة الرئيسية لموقع قطعتك" loading="lazy" width="1280" height="800"></figure></div><div class="pc"><h3>موقع قطعتك</h3><p>صفحة تعريفية تشرح الخدمة في ثلاث خطوات وتعرض لقطات من التطبيق.</p><span class="status">يعمل الآن</span></div></article>
       <article class="proj reveal" style="--bg:#f2eefb;--d:2"><div class="pm"><figure class="phone"><img src="assets/img/shoofad-home.jpg" alt="الشاشة الرئيسية في تطبيق شوفاد" loading="lazy" width="393" height="852"></figure><figure class="phone"><img src="assets/img/shoofad-ad.jpg" alt="لقطة من إعلان فيديو صنعه تطبيق شوفاد" loading="lazy" width="640" height="1138" style="object-position:center"></figure></div><div class="pc"><h3>شوفاد</h3><p>تطبيق يصنع إعلان فيديو قصيرًا للمتجر من صورة المنتج واسمه، مع تعليق صوتي ومعاينة قبل التصدير.</p><span class="status">قيد التطوير</span></div></article>
@@ -119,7 +122,7 @@
 
 <section class="sec soft" id="process">
   <div class="wrap">
-    <header class="sh reveal"><p class="eyebrow">طريقة العمل</p><h2>أربع خطوات، بلا مفاجآت.</h2><p>كل خطوة تُعتمد كتابةً قبل الانتقال إلى التي تليها.</p></header>
+    <header class="sh reveal"><p class="eyebrow">طريقة العمل</p><h2>أربع خطوات واضحة.</h2><p>كل خطوة تُعتمد كتابةً قبل الانتقال إلى التي تليها.</p></header>
     <ol class="steps">
       <li class="reveal"><span>01</span><h3>الفكرة</h3><p>اجتماع قصير، ثم نطاق عمل وسعر مكتوبان.</p></li>
       <li class="reveal" style="--d:1"><span>02</span><h3>التصميم</h3><p>تصميم الشاشات لتراجعها وتعتمدها.</p></li>
@@ -146,7 +149,7 @@
     <h2 class="reveal">لنبدأ مشروعك.</h2>
     <p class="reveal" style="--d:1">اكتب فكرتك أو ما تحتاجه، وتصلني مباشرة على واتساب. يصلك الرد خلال يوم عمل.</p>
 
-    <form class="brief reveal" style="--d:2" id="brief" novalidate>
+    <form class="brief reveal" style="--d:2" id="brief" novalidate hidden>
       <fieldset class="f-type">
         <legend>نوع المشروع</legend>
         <div class="chips">
@@ -185,11 +188,11 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <span>© 2026 فيصل · مرخّص بوثيقة العمل الحر، نشاط نظم تقنية المعلومات · رقم الوثيقة: يُضاف قبل النشر</span>
+    <span>© 2026 فيصل · مرخّص بوثيقة العمل الحر، نشاط نظم تقنية المعلومات</span>
     <nav aria-label="روابط قانونية"><a href="terms.html">الشروط</a><a href="privacy.html">سياسة الخصوصية</a></nav>
   </div>
 </footer>
 
-<script src="assets/site.js?v=e1e745c1" defer></script>
+<script src="assets/site.js?v=6ee56f97" defer></script>
 </body>
 </html>
