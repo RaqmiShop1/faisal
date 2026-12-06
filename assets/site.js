@@ -2,15 +2,54 @@
   const WA = 'https://wa.me/966597093033';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* رابط واتساب برسالة جاهزة */
+  const waLink = lines => WA + '?text=' + encodeURIComponent(lines.join('\n'));
+
+  /* الرابط المباشر */
   const wa = document.getElementById('wa');
-  const setWa = type => {
-    if (!wa) return;
-    const msg = ['السلام عليكم،', type ? 'أرغب في عرض سعر لـ: ' + type : 'أرغب في عرض سعر لمشروع.', '', 'المرجع: WEB-HOME'];
-    wa.href = WA + '?text=' + encodeURIComponent(msg.join('\n'));
-  };
-  setWa('');
-  document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => setWa(a.dataset.wa)));
+  if (wa) wa.href = waLink(['السلام عليكم،', 'أرغب في عرض سعر لمشروع.', '', 'المرجع: WEB-HOME']);
+
+  /* نموذج الفكرة: يجمع البيانات ويفتح واتساب برسالة جاهزة */
+  const form = document.getElementById('brief');
+  if (form) {
+    const err = document.getElementById('brief-err');
+    const pickType = v => {
+      const r = [...form.elements.type].find(x => x.value === v);
+      if (r) r.checked = true;
+    };
+    document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => pickType(a.dataset.wa)));
+
+    form.addEventListener('input', e => {
+      if (e.target.classList.contains('bad') && e.target.value.trim()) e.target.classList.remove('bad');
+      if (!form.querySelector('.bad')) err.hidden = true;
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements;
+      const name = f.name.value.trim(), idea = f.idea.value.trim();
+      const type = (form.querySelector('input[name="type"]:checked') || {}).value || '';
+      const budget = f.budget.value;
+      const bad = [];
+      if (!name) bad.push([f.name, 'اكتب الاسم.']);
+      if (idea.length < 10) bad.push([f.idea, 'اكتب وصفًا مختصرًا للفكرة أو المطلوب.']);
+      form.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+      if (bad.length) {
+        bad.forEach(([el]) => el.classList.add('bad'));
+        err.textContent = bad.map(b => b[1]).join(' ');
+        err.hidden = false;
+        bad[0][0].focus();
+        return;
+      }
+      err.hidden = true;
+      const lines = ['السلام عليكم،', '', 'الاسم: ' + name, 'نوع المشروع: ' + type];
+      if (budget) lines.push('الميزانية التقريبية: ' + budget);
+      lines.push('', 'الفكرة أو المطلوب:', idea, '', 'المرجع: WEB-HOME');
+      const url = waLink(lines);
+      // window.open مع noopener يرجّع null دائمًا، فنقطع الربط يدويًا
+      const w = window.open(url, '_blank');
+      if (w) w.opener = null; else location.href = url;
+    });
+  }
 
   /* شريط التنقل */
   const nav = document.querySelector('.nav');
