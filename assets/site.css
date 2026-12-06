@@ -161,6 +161,7 @@ a.status:hover{background:rgba(255,255,255,.22)}
 .pm{position:relative;height:320px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;gap:16px;padding-top:40px}
 .pm .phone{--w:168px;transition:transform .8s var(--ease)}
 .pm .phone+.phone{margin-top:46px}
+.pm .phone:only-child{--w:196px}
 .proj:hover .pm .phone{transform:translateY(-10px)}
 .proj:hover .pm .phone+.phone{transform:translateY(-18px)}
 .pm .browser{position:absolute;right:28px;left:-40px;top:40px;transition:transform .8s var(--ease)}
